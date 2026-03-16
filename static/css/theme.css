@@ -1,0 +1,129 @@
+:root{
+    --primary:#1e5eff;
+    --secondary:#1746c4;
+    --bg:#f3f7ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+.dashboard-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:linear-gradient(180deg,var(--primary),var(--secondary));
+    color:#fff;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    color:#dbe4ff;
+    text-decoration:none;
+    padding:12px 18px;
+    display:block;
+    border-radius:12px;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover{
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+}
+
+/* MAIN */
+.main-content{
+    flex:1;
+    padding:25px;
+}
+
+/* TOP BAR */
+.top-bar{
+    background:#fff;
+    padding:18px 25px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(30,94,255,0.1);
+    margin-bottom:25px;
+}
+
+.good-morning{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* CARDS */
+.card,
+.workout-card,
+.info-card,
+.stat-box{
+    background:var(--card);
+    padding:22px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(30,94,255,0.08);
+}
+
+.gradient{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* BUTTONS */
+button,
+.btn-submit{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+button:hover,
+.btn-submit:hover{
+    background:var(--secondary);
+}
+
+/* FORM */
+input, select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    outline:none;
+}

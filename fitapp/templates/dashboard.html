@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard – FitTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+<!-- CHART JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+    --primary:#1e5eff;
+    --secondary:#1746c4;
+    --bg:#f3f7ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:var(--bg);
+}
+
+/* LAYOUT */
+.dashboard-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:linear-gradient(180deg,var(--primary),var(--secondary));
+    color:#fff;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    color:#dbe4ff;
+    text-decoration:none;
+    display:block;
+    padding:12px 18px;
+    border-radius:12px;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover{
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+}
+
+/* MAIN */
+.main-content{
+    flex:1;
+    padding:25px;
+}
+
+/* TOP BAR */
+.top-bar{
+    background:#fff;
+    padding:18px 25px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(30,94,255,0.1);
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.good-morning{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.top-actions input{
+    border:none;
+    outline:none;
+    background:#eef3ff;
+    padding:10px 15px;
+    border-radius:12px;
+}
+
+.icon-btn{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#eef3ff;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+}
+
+.icon-btn:hover{
+    background:var(--primary);
+    color:#fff;
+}
+
+.avatar{
+    width:42px;
+    border-radius:12px;
+}
+
+/* GRID */
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:20px;
+}
+
+.dashboard-grid.second{
+    margin-top:20px;
+    grid-template-columns:1fr 1fr 1fr;
+}
+
+/* CARDS */
+.card{
+    background:#fff;
+    padding:22px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(30,94,255,0.08);
+}
+
+.card.big{
+    grid-row:span 2;
+}
+
+.card h4{
+    margin-bottom:6px;
+}
+
+.muted{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.goal{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+}
+.goal span{
+    display:block;
+    margin-top:10px;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🏋️ FitTrack</h2>
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'recommended_workouts' %}">Recommended Workout</a></li>
+            <li><a href="{% url 'diets' %}">Diet</a></li>
+            <li><a href="{% url 'progress' %}">Progress</a></li>
+            <li><a href="{% url 'login' %}">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="top-bar">
+            <div>
+                <span class="good-morning">Good Morning</span>
+                <h2>Welcome Back, {{ user.name }} 👋</h2>
+
+            </div>
+
+            <div class="top-actions">
+                <input type="text" placeholder="Search">
+                <div class="icon-btn">🔔</div>
+                <div class="icon-btn">⚙️</div>
+                <img src="https://i.pravatar.cc/100" class="avatar">
+            </div>
+        </div>
+
+        <!-- GRID 1 -->
+        <div class="dashboard-grid">
+
+            <div class="card big">
+                <h4>Activity</h4>
+                <p class="muted">Monthly Progress</p>
+                <canvas id="activityChart" height="150"></canvas>
+            </div>
+
+            <div class="card">
+    <h4>Overview</h4>
+
+    <p>🔥 Calories Intake:
+        <b>
+            {% if nutrition_cal %}
+                {{ nutrition_cal }} kcal
+            {% else %}
+                0 kcal
+            {% endif %}
+        </b>
+    </p>
+
+    <p>💪 Calories Burned:
+        <b>
+            {% if today_burn %}
+                {{ today_burn }} kcal
+            {% else %}
+                0 kcal
+            {% endif %}
+        </b>
+    </p>
+
+    <p>🥩 Protein:
+        <b>{{ nutrition_protein }} g</b>
+    </p>
+
+    <p>🍞 Carbs:
+        <b>{{ nutrition_carbs }} g</b>
+    </p>
+</div>
+
+
+            <div class="card goal">
+    <h4>Fitness Goal</h4>
+    <p>{{ profile.goal|default:"Not Set Yet" }}</p>
+    <span>Start your journey</span>
+</div>
+
+
+        </div>
+
+
+            <div class="card">
+    <h4>🥗 Today Diet</h4>
+
+    {% if today_diets_list %}
+        {% for d in today_diets_list %}
+            <div style="margin-bottom:10px;">
+                <b>{{ d.meal_type }}</b> – {{ d.food_item }}  
+                <span class="muted">
+                    {{ d.calories }} kcal • {{ d.protein }} g
+                </span>
+
+                <!-- REMOVE BUTTON -->
+                <form method="post" action="{% url 'remove_diet' d.id %}" style="margin-top:5px;">
+                    {% csrf_token %}
+                    <button class="btn" style="background:#ef4444;">Remove</button>
+
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+    {% else %}
+        <p>No diet added today</p>
+    {% endif %}
+</div>
+<div class="card">
+    <h4>🥗 Recommended Diet</h4>
+
+    {% if recommended_diets %}
+        {% for d in recommended_diets %}
+            <div style="margin-bottom:10px;">
+                <b>{{ d.food_item }}</b>
+                <span class="muted">
+                    {{ d.calories }} kcal • {{ d.protein }} g
+                </span>
+                <form method="post" action="{% url 'remove_diet' d.id %}">
+    {% csrf_token %}
+    <button class="btn" style="background:#ef4444;">Remove</button>
+</form>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No diet recommendation available</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h4>💪 Today Workouts</h4>
+
+    {% if today_workouts %}
+        {% for w in today_workouts %}
+            <div style="margin-bottom:10px;">
+                <b>{{ w.title }}</b>  
+                <span class="muted">
+                    {{ w.duration }} min • {{ w.calories }} kcal
+                </span>
+
+                <form method="post" action="{% url 'remove_workout' w.id %}">
+                    {% csrf_token %}
+                    <button class="btn" style="background:#ef4444;">Remove</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No workout added today</p>
+    {% endif %}
+</div>
+
+
+
+           <div class="card">
+    <h4>⚖️ Weight</h4>
+
+    {% if current_weight %}
+        <p><b>{{ current_weight }} kg</b></p>
+    {% else %}
+        <p>Not Available</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h4>BMI</h4>
+    {% if bmi %}
+        <p>{{ bmi }}</p>
+        <span>{{ bmi_status }}</span>
+    {% else %}
+        <p>Not Available</p>
+    {% endif %}
+</div>
+
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+const ctx = document.getElementById('activityChart');
+
+new Chart(ctx,{
+    type:'line',
+    data:{
+        labels:['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+        datasets:[{
+            data:[20,35,30,50,40,60,55],
+            borderColor:'#1e5eff',
+            backgroundColor:'rgba(30,94,255,0.2)',
+            fill:true,
+            tension:0.4
+        }]
+    },
+    options:{
+        plugins:{legend:{display:false}},
+        scales:{
+            x:{grid:{display:false}},
+            y:{grid:{display:false}}
+        }
+    }
+});
+</script>
+
+</body>
+</html>

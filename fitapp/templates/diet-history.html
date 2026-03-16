@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diet History</title>
+    <style>
+        body{font-family:Segoe UI;background:#f4f7ff;padding:30px}
+        table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden}
+        th,td{padding:14px}
+        th{background:#28a745;color:#fff}
+        tr:nth-child(even){background:#f9fff9}
+    </style>
+</head>
+<body>
+
+<h2>🥗 Diet History</h2>
+
+{% if diets %}
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Meal</th>
+        <th>Food</th>
+        <th>Calories</th>
+        <th>Edit</th>
+    </tr>
+
+    {% for d in diets %}
+    <tr>
+        <td>{{ d.date }}</td>
+        <td>{{ d.meal_type }}</td>
+        <td>{{ d.food_item }}</td>
+        <td>{{ d.calories }}</td>
+        <td><a href="{% url 'edit_diet' d.id %}">Edit</a>
+<a href="{% url 'delete_diet' d.id %}"
+   onclick="return confirm('Delete diet?')">Delete</a></td>
+
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No diet added yet.</p>
+{% endif %}
+
+</body>
+</html>

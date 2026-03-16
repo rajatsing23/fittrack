@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Membership Plans</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+
+<style>
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.pricing-card {
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.pricing-card h2 {
+    font-size: 2.5rem;
+}
+
+.badge-popular {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.btn-plan {
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.section-subtitle {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #6c757d;
+}
+</style>
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Choose Your Membership</h1>
+        <p class="section-subtitle mt-3">
+            Flexible plans designed to support your health journey — from basic tracking to advanced AI-powered coaching.
+        </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="row g-4 justify-content-center">
+
+        <!-- Free Plan -->
+        <div class="col-md-4">
+            <div class="card pricing-card p-4 h-100 text-center">
+                <h5 class="text-muted">Free</h5>
+                <h2 class="fw-bold my-3">₹0</h2>
+
+                <ul class="list-unstyled text-muted mb-4">
+                    <li>✔ Basic activity tracking</li>
+                    <li>✔ Daily health tips</li>
+                    <li>✔ BMI calculator</li>
+                </ul>
+
+                <button class="btn btn-outline-primary btn-plan w-100">
+                    Get Started
+                </button>
+            </div>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="col-md-4">
+            <div class="card pricing-card p-4 h-100 text-center border border-primary position-relative">
+                <span class="badge bg-primary badge-popular">Most Popular</span>
+
+                <h5 class="text-primary">Pro</h5>
+                <h2 class="fw-bold my-3">₹499</h2>
+
+                <ul class="list-unstyled text-muted mb-4">
+                    <li>✔ Advanced health analytics</li>
+                    <li>✔ Personalized goals</li>
+                    <li>✔ Nutrition & calorie tracking</li>
+                    <li>✔ Progress reports</li>
+                </ul>
+
+                <button class="btn btn-primary btn-plan w-100">
+                    Upgrade to Pro
+                </button>
+            </div>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="col-md-4">
+            <div class="card pricing-card p-4 h-100 text-center">
+                <h5 class="text-muted">Premium</h5>
+                <h2 class="fw-bold my-3">₹999</h2>
+
+                <ul class="list-unstyled text-muted mb-4">
+                    <li>✔ AI-based fitness plans</li>
+                    <li>✔ Personal coaching support</li>
+                    <li>✔ Priority insights & tips</li>
+                    <li>✔ Full feature access</li>
+                </ul>
+
+                <button class="btn btn-dark btn-plan w-100">
+                    Go Premium
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Trust Note -->
+    <div class="text-center mt-5 text-muted">
+        <small>No hidden charges · Cancel anytime · Secure payments</small>
+    </div>
+
+</div>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

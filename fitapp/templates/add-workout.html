@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Workout – FitTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+<style>
+:root{
+    --primary:#1e5eff;
+    --secondary:#1746c4;
+    --bg:#f3f7ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:var(--bg);
+}
+
+/* LAYOUT */
+.dashboard-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:linear-gradient(180deg,var(--primary),var(--secondary));
+    color:#fff;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:10px;
+}
+
+.sidebar ul li a{
+    color:#dbe4ff;
+    text-decoration:none;
+    display:block;
+    padding:12px 18px;
+    border-radius:12px;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover{
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+}
+
+/* MAIN */
+.main-content{
+    flex:1;
+    padding:25px;
+}
+
+/* TOP BAR */
+.top-bar{
+    background:#fff;
+    padding:18px 25px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(30,94,255,0.1);
+    margin-bottom:25px;
+}
+
+.good-morning{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* GRID */
+.workout-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* CARDS */
+.workout-card,
+.info-card{
+    background:#fff;
+    padding:22px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(30,94,255,0.08);
+}
+
+.workout-card.big{
+    grid-row:span 2;
+}
+
+.workout-side{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* GRADIENT CARD */
+.gradient{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+}
+
+/* FORM */
+.subtitle{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    outline:none;
+}
+
+/* BUTTON */
+.btn-submit{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn-submit:hover{
+    background:var(--secondary);
+}
+
+/* TEXT */
+.muted{
+    color:var(--muted);
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🏋️ FitTrack</h2>
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li class="active"><a href="{% url 'addworkout' %}">Workout</a><a href="{% url 'workouthistory' %}">Workout History</a></li>
+            <li><a href="{% url 'diets' %}">Diet</a></li>
+            <li><a href="{% url 'progress' %}">Progress</a></li>
+            <li><a href="{% url 'login' %}">Logout</a></li>
+
+        </ul>
+
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <div class="top-bar">
+            <span class="good-morning">Workout Tracking</span>
+            <h2>Add Today’s Workout 💪</h2>
+        </div>
+
+        <!-- GRID -->
+        <div class="workout-grid">
+
+            <!-- LEFT: FORM -->
+            <div class="workout-card big">
+                <h3>Workout Details</h3>
+                <p class="subtitle">Log your activity to track progress</p>
+
+                <form method="post" action="{% url 'workoutsave' %}">
+    {% csrf_token %}
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>Exercise</label>
+            <input type="text" name="title" placeholder="Push Ups">
+        </div>
+
+        <div class="form-group">
+            <label>Duration (min)</label>
+            <input type="number" name="duration" placeholder="30">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label>Calories Burned</label>
+            <input type="number" name="calories" placeholder="250">
+        </div>
+    </div>
+
+    <button type="submit" class="btn-submit">
+        Save Workout
+    </button>
+</form>
+
+            </div>
+
+            <!-- RIGHT: INFO -->
+            <div class="workout-side">
+
+                <div class="info-card gradient">
+                    <h4>🔥 Today’s Goal</h4>
+                    <p>Burn at least <b>500 kcal</b></p>
+                </div>
+
+                <div class="info-card">
+                    <h4>🏃 Last Workout</h4>
+                    <p>Chest + Cardio</p>
+                    <span class="muted">45 minutes</span>
+                </div>
+
+                <div class="info-card">
+                    <h4>📈 Weekly Progress</h4>
+                    <p>4 / 7 days completed</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

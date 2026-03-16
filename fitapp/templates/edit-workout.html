@@ -1,0 +1,6 @@
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ workout.name }}">
+    <input type="number" name="calories" value="{{ workout.calories }}">
+    <button type="submit">Update</button>
+</form>

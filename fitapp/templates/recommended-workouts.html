@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recommended Workouts – FitTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+    --primary:#1e5eff;
+    --secondary:#1746c4;
+    --bg:#f3f7ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{background:var(--bg)}
+
+.dashboard-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:linear-gradient(180deg,var(--primary),var(--secondary));
+    color:#fff;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{list-style:none}
+
+.sidebar ul li{margin-bottom:10px}
+
+.sidebar ul li a{
+    color:#dbe4ff;
+    text-decoration:none;
+    display:block;
+    padding:12px 18px;
+    border-radius:12px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li.active a{
+    background:rgba(255,255,255,.2);
+    color:#fff;
+}
+
+/* MAIN */
+.main-content{
+    flex:1;
+    padding:30px;
+}
+
+.cards-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:22px;
+}
+
+/* WORKOUT CARD (DIET STYLE) */
+.workout-card{
+    background:#fff;
+    border-radius:20px;
+    padding:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* Square Image */
+.card-img{
+    width:100%;
+    aspect-ratio:1/1;
+    overflow:hidden;
+    border-radius:16px;
+    margin-bottom:12px;
+}
+
+.card-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.workout-card h4{
+    margin-bottom:6px;
+}
+
+.workout-card p{
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+.btn{
+    width:100%;
+    background:#1e5eff;
+    color:#fff;
+    border:none;
+    padding:11px;
+    border-radius:12px;
+    cursor:pointer;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🏋️ FitTrack</h2>
+        <ul>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li class="active"><a href="{% url 'recommended_workouts' %}">Recommended Workout</a></li>
+            <li><a href="{% url 'diets' %}">Diet</a></li>
+            <li><a href="{% url 'progress' %}">Progress</a></li>
+            <li><a href="{% url 'login' %}">Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <h2>💪 Recommended Workouts</h2>
+        <br>
+
+        <div class="cards-grid">
+        {% for w in workouts %}
+            <div class="workout-card">
+
+                <div class="card-img">
+                    <img src="{% static w.img %}" alt="{{ w.title }}">
+                </div>
+
+                <h4>{{ w.title }}</h4>
+                <p>⏱ {{ w.duration }} min</p>
+                <p>🔥 {{ w.calories }} kcal</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="title" value="{{ w.title }}">
+                    <input type="hidden" name="duration" value="{{ w.duration }}">
+                    <input type="hidden" name="calories" value="{{ w.calories }}">
+                    <button class="btn">Add Workout</button>
+                </form>
+
+            </div>
+        {% endfor %}
+        </div>
+
+    </main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FitTrack – Fitness Tracking Platform</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const heroCarousel = document.querySelector("#heroCarousel");
+
+  if (heroCarousel) {
+    new bootstrap.Carousel(heroCarousel, {
+      interval: 3000,   // 3 seconds
+      pause: "hover",
+      ride: "carousel",
+      wrap: true
+    });
+  }
+});
+</script>
+
+
+<style>
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: #f8fbff;
+  color: #0f172a;
+}
+
+/* Navbar */
+.navbar {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.navbar-brand {
+  font-weight: 800;
+  color: #2563eb !important;
+}
+
+/* Hero */
+.hero {
+  padding: 5rem 0;
+  background: linear-gradient(180deg, #ffffff, #f1f5ff);
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+}
+.hero p {
+  color: #475569;
+}
+
+.btn-primary {
+  background: #2563eb;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+/* Feature Image */
+.feature-image {
+  border-radius: 1.2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* Carousel */
+.carousel-item {
+  padding: 2rem 0;
+}
+.carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c7d2fe;
+}
+.carousel-indicators .active {
+  background: #2563eb;
+}
+
+/* Health Goals */
+.health-goal {
+  background: linear-gradient(180deg, #ffffff, #f1f5ff);
+}
+.goal-card {
+  background: #ffffff;
+  border-radius: 1.2rem;
+  padding: 2rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.goal-card:hover {
+  transform: translateY(-8px);
+}
+.goal-card.active {
+  border: 2px solid #2563eb;
+  background: #eef2ff;
+}
+.goal-icon {
+  font-size: 2.5rem;
+}
+.tips-box {
+  display: none;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-top: 2rem;
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Complete Health Approach */
+.health-approach-section {
+  background: linear-gradient(180deg, #ffffff, #eef2ff);
+}
+
+.health-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.health-subtitle {
+  max-width: 760px;
+  margin: 1rem auto 0;
+  font-size: 1.1rem;
+  color: #475569;
+}
+
+/* Pillars */
+.health-pillar {
+  background: #ffffff;
+  border-radius: 1.6rem;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.health-pillar:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 35px 80px rgba(0,0,0,0.12);
+}
+
+.pillar-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.health-pillar h5 {
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.health-pillar p {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Statement */
+.health-statement {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 1.8rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(15,23,42,0.35);
+}
+
+.health-statement h4 {
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.health-statement p {
+  color: #c7d2fe;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .health-title {
+    font-size: 2.2rem;
+  }
+}
+/* Floating Tip Window */
+.floating-tip {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  background: #ffffff;
+  border-radius: 1.2rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  padding: 1rem 1.2rem;
+  z-index: 9999;
+  animation: slideIn 0.5s ease;
+}
+
+.tip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.tip-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.tip-close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.tip-body p {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: #0f172a;
+}
+
+.tip-time {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* Reopen Button */
+.tip-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.4);
+  display: none;
+  z-index: 9999;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .floating-tip {
+    width: calc(100% - 30px);
+    right: 15px;
+    bottom: 15px;
+  }
+}
+.hero-video {
+  position: relative;
+  height: 70vh;   
+  min-height: 450px;
+  overflow: hidden;
+}
+
+
+.video-slider video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.video-slider video.active {
+  opacity: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 8%;
+  color: #fff;
+  background: rgba(0,0,0,0.45);
+}
+
+
+
+/* Footer */
+footer {
+  background: #0f172a;
+  color: #cbd5f5;
+  padding: 2rem 0;
+  text-align: center;
+}
+/* Daily Health Tips */
+.daily-tip-card {
+  background: #ffffff;
+  border-radius: 1.2rem;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  font-size: 1.1rem;
+  color: #334155;
+  animation: fadeTip 0.6s ease;
+}
+
+@keyframes fadeTip {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-content a {
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease forwards;
+}
+
+.hero-content p {
+  animation-delay: 0.2s;
+}
+
+.hero-content a {
+  animation-delay: 0.4s;
+}
+.hero-btn {
+  width: fit-content;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+.video-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  padding: 6px 14px;
+  cursor: pointer;
+  z-index: 5;
+  border-radius: 50%;
+}
+
+.video-nav.prev {
+  left: 20px;
+}
+
+.video-nav.next {
+  right: 20px;
+}
+.diet-card {
+  min-height: 150px;     /* 👈 ADD THIS */
+  padding: 20px;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.diet-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.diet-card * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual images */
+.diet-breakfast {
+  background-image: url("{% static 'images/breakfast.png' %}");
+  border-radius: 15px;
+}
+
+.diet-lunch {
+  background-image: url("{% static 'images/lunch.png' %}");
+  border-radius: 15px;
+}
+
+.diet-snack {
+  background-image: url("{% static 'images/snack.png' %}");
+  border-radius: 15px;
+}
+
+.diet-dinner {
+  background-image: url("{% static 'images/dinner.png' %}");
+  border-radius: 15px;
+}
+.video-card {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  color: #fff;
+  border-radius: 15px;
+}
+
+.video-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.video-card .content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Tall Premium Footer ===== */
+.main-footer {
+  background: #0f172a;
+  padding: 4rem 0 2rem;
+  color: #cbd5f5;
+}
+
+.footer-brand {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.footer-title {
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: 0.4px;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #cbd5f5;
+}
+
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-nav a {
+  color: #cbd5f5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border-color: rgba(255,255,255,0.1);
+  margin: 3rem 0 1.5rem;
+}
+
+.footer-bottom {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-footer {
+    padding: 3rem 0 1.5rem;
+    text-align: center;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="{% url 'index' %}">
+      FitTrack
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+      
+      <ul class="navbar-nav mb-2 mb-lg-0 me-3">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'index' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'membership' %}">Membership</a>
+        </li>
+
+      </ul>
+
+      <!-- CTA -->
+      <a href="{% url 'login' %}" class="btn btn-primary px-4">
+        Login
+      </a>
+
+    </div>
+  </div>
+</nav>
+
+<!-- HERO WITH SLIDING HOVER -->
+<section class="hero-video">
+  <div class="video-slider">
+
+    <video autoplay muted loop class="active">
+      <source src="{% static 'videos/video1.mp4' %}" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop>
+      <source src="{% static 'videos/video2.mp4' %}" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop>
+      <source src="{% static 'videos/video3.mp4' %}" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop>
+      <source src="{% static 'videos/video4.mp4' %}" type="video/mp4">
+    </video>
+
+  </div>
+  <button class="video-nav prev" onclick="changeVideo(-1)">‹</button>
+<button class="video-nav next" onclick="changeVideo(1)">›</button>
+
+
+  <div class="hero-content">
+    <h1>Track Your Fitness Journey</h1>
+    <p>Workout, nutrition, progress & goals — all in one platform.</p>
+    <a href="{% url 'login' %}" class="btn btn-primary btn-sm mt-3 hero-btn">
+  Start Your Journey
+</a>
+
+  </div>
+</section>
+<section class="diet-preview py-5">
+  <div class="container">
+    <h2 class="mb-3">Sample Diet Plan <span class="text-muted">(Free Preview)</span></h2>
+    <p class="text-muted mb-4">
+      Yeh ek example diet hai. Personalized plan login ke baad milega.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="diet-card diet-breakfast">
+          <h5>Breakfast</h5>
+          <p>Oats + Fruits</p>
+          <span>≈ 350 kcal</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="diet-card diet-lunch">
+          <h5>Lunch</h5>
+          <p>Dal + Roti + Salad</p>
+          <span>≈ 450 kcal</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="diet-card diet-snack">
+          <h5>Snack</h5>
+          <p>Fruits / Nuts</p>
+          <span>≈ 150 kcal</span>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="diet-card diet-dinner">
+          <h5>Dinner</h5>
+          <p>Light Sabzi + Protein</p>
+          <span>≈ 300 kcal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <strong>Total Calories:</strong> ~1250 kcal
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">
+        🔒 Get Personalized Diet (Login)
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="workout-preview py-5 bg-light">
+  <div class="container">
+    <h2 class="mb-3">
+      Beginner Workout <span class="text-muted">(Free)</span>
+    </h2>
+    <p class="text-muted mb-4">
+      Simple exercises jo ghar par bina equipment ke ho sakti hain.
+    </p>
+
+    <!-- ✅ SINGLE ROW -->
+    <div class="row g-3">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="video-card">
+          <video autoplay muted loop playsinline>
+            <source src="{% static 'videos/pushup.mp4' %}" type="video/mp4">
+          </video>
+          <div class="content">
+            <h5>Push-ups</h5>
+            <p>3 × 10 reps</p>
+            <span>Chest & Arms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="video-card">
+          <video autoplay muted loop playsinline>
+            <source src="{% static 'videos/squat.mp4' %}" type="video/mp4">
+          </video>
+          <div class="content">
+            <h5>Squats</h5>
+            <p>3 × 15 reps</p>
+            <span>Legs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="video-card">
+          <video autoplay muted loop playsinline>
+            <source src="{% static 'videos/plank.mp4' %}" type="video/mp4">
+          </video>
+          <div class="content">
+            <h5>Plank</h5>
+            <p>30 sec × 3</p>
+            <span>Core</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="video-card">
+          <video autoplay muted loop playsinline>
+            <source src="{% static 'videos/walk.mp4' %}" type="video/mp4">
+          </video>
+          <div class="content">
+            <h5>Walk / Jog</h5>
+            <p>20 minutes</p>
+            <span>≈ 120 kcal burn</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-4">
+      <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">
+        🔒 Track My Workout (Login)
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- HEALTH GOALS -->
+<section id="goals" class="health-goal py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-2">Choose Your Health Goal</h2>
+    <p class="text-muted mb-5">Get personalized tips before you begin</p>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="goal-card" onclick="selectGoal(this,'lose')">
+          <div class="goal-icon">🔥</div>
+          <h5>Lose Weight</h5>
+          <p class="text-muted">Burn fat & improve stamina</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="goal-card" onclick="selectGoal(this,'maintain')">
+          <div class="goal-icon">⚖️</div>
+          <h5>Maintain Health</h5>
+          <p class="text-muted">Stay fit & balanced</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="goal-card" onclick="selectGoal(this,'gain')">
+          <div class="goal-icon">💪</div>
+          <h5>Gain Muscle</h5>
+          <p class="text-muted">Build strength & size</p>
+        </div>
+      </div>
+    </div>
+
+<div id="tipsBox" class="tips-box"></div>
+
+<button id="journeyBtn"
+        class="btn btn-primary btn-lg mt-4"
+        style="display:none"
+        onclick="window.location.href='{% url 'login' %}'">
+  Start Your Health Journey
+</button>
+
+
+  </div>
+</section>
+
+<!-- Floating Health Tip -->
+<div id="floatingTip" class="floating-tip">
+  <div class="tip-header">
+    <span class="tip-badge">Did you know?</span>
+    <button class="tip-close" onclick="toggleTip()">×</button>
+  </div>
+
+  <div class="tip-body">
+    <p id="floatingTipText"></p>
+    <span id="floatingTipTime" class="tip-time"></span>
+  </div>
+</div>
+
+<!-- Reopen Button -->
+<button id="tipToggleBtn" class="tip-toggle-btn" onclick="toggleTip()">
+  💡
+</button>
+
+<!-- Complete Approach to Health -->
+<section class="health-approach-section py-5">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="health-title">
+        A Complete Approach to Health
+      </h2>
+      <p class="health-subtitle">
+        FitTrack goes beyond workouts — we focus on your body, mind,
+        nutrition, and recovery as one connected system.
+      </p>
+    </div>
+
+    <!-- Health Pillars -->
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="health-pillar">
+          <div class="pillar-icon">🏃‍♂️</div>
+          <h5>Movement</h5>
+          <p>
+            Strength, cardio, mobility, and daily activity —
+            built to keep your body strong and active.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="health-pillar">
+          <div class="pillar-icon">🥗</div>
+          <h5>Nutrition</h5>
+          <p>
+            Balanced meals, smart calories, hydration,
+            and habits that fuel your goals.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="health-pillar">
+          <div class="pillar-icon">🧠</div>
+          <h5>Mental Wellness</h5>
+          <p>
+            Stress management, focus, consistency,
+            and a healthy relationship with fitness.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="health-pillar">
+          <div class="pillar-icon">😴</div>
+          <h5>Recovery</h5>
+          <p>
+            Sleep, rest days, stretching, and recovery
+            — where real progress happens.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Strong Statement -->
+    <div class="health-statement mt-5">
+      <h4>
+        Real health isn’t built in a day —
+        it’s built through balance, consistency, and awareness.
+      </h4>
+      <p>
+        FitTrack helps you track the right things, understand your body,
+        and build habits that last a lifetime.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Daily Healthy Routine -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-5">Your Ideal Healthy Day</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card-box">
+          <h5 class="fw-bold">🌅 Morning</h5>
+          <ul class="text-muted">
+            <li>Drink water after waking up</li>
+            <li>5–10 minutes of stretching</li>
+            <li>Nutritious breakfast</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box">
+          <h5 class="fw-bold">🏋️ Workout Time</h5>
+          <ul class="text-muted">
+            <li>30–60 minutes of activity</li>
+            <li>Strength or cardio based on goal</li>
+            <li>Cool down & stretch</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box">
+          <h5 class="fw-bold">🌞 Daytime</h5>
+          <ul class="text-muted">
+            <li>Stay hydrated</li>
+            <li>Balanced meals</li>
+            <li>Short walking breaks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box">
+          <h5 class="fw-bold">🌙 Night</h5>
+          <ul class="text-muted">
+            <li>Light dinner</li>
+            <li>Reduce screen time</li>
+            <li>7–8 hours of sleep</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Health Myths vs Facts -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2">Health Myths vs Facts</h2>
+    <p class="text-muted text-center mb-5">
+      Separate common fitness myths from real, science-backed facts.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold text-danger">❌ Myth</h5>
+          <p>Skipping meals helps you lose weight faster.</p>
+
+          <h5 class="fw-bold text-success mt-3">✅ Fact</h5>
+          <p class="text-muted">
+            Skipping meals often slows metabolism and leads to overeating later.
+            Balanced meals support sustainable fat loss.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold text-danger">❌ Myth</h5>
+          <p>Lifting weights makes everyone bulky.</p>
+
+          <h5 class="fw-bold text-success mt-3">✅ Fact</h5>
+          <p class="text-muted">
+            Strength training improves muscle tone, fat loss, and metabolism.
+            Bulking depends on diet, training style, and genetics.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold text-danger">❌ Myth</h5>
+          <p>More sweating means more fat loss.</p>
+
+          <h5 class="fw-bold text-success mt-3">✅ Fact</h5>
+          <p class="text-muted">
+            Sweating is mainly water loss. Fat loss depends on calorie balance,
+            not sweat volume.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold text-danger">❌ Myth</h5>
+          <p>You must work out every day to see results.</p>
+
+          <h5 class="fw-bold text-success mt-3">✅ Fact</h5>
+          <p class="text-muted">
+            Rest and recovery are essential. 3–5 quality workouts per week
+            are enough for most people.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BMI & Calorie Education -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold text-center mb-2">Understanding BMI & Calories</h2>
+    <p class="text-muted text-center mb-5">
+      Learn how body weight, BMI, and calories really work.
+    </p>
+
+    <div class="row g-4">
+
+      <!-- BMI -->
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold">📏 What is BMI?</h5>
+          <p class="text-muted">
+            Body Mass Index (BMI) is a simple measure using height and weight
+            to categorize body weight.
+          </p>
+
+          <ul class="text-muted">
+            <li><strong>Underweight:</strong> BMI below 18.5</li>
+            <li><strong>Normal:</strong> BMI 18.5 – 24.9</li>
+            <li><strong>Overweight:</strong> BMI 25 – 29.9</li>
+            <li><strong>Obese:</strong> BMI 30+</li>
+          </ul>
+
+          <p class="text-muted">
+            BMI is a general guideline — it does not measure muscle or fat
+            distribution.
+          </p>
+        </div>
+      </div>
+
+      <!-- Calories -->
+      <div class="col-md-6">
+        <div class="card-box h-100">
+          <h5 class="fw-bold">🔥 What are Calories?</h5>
+          <p class="text-muted">
+            Calories are units of energy your body uses for daily activities,
+            workouts, and basic functions.
+          </p>
+
+          <ul class="text-muted">
+            <li><strong>Calorie deficit:</strong> Weight loss</li>
+            <li><strong>Calorie balance:</strong> Weight maintenance</li>
+            <li><strong>Calorie surplus:</strong> Weight gain</li>
+          </ul>
+
+          <p class="text-muted">
+            Quality of calories matters — protein, fiber, and whole foods
+            support better health than empty calories.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Education Note -->
+    <div class="text-center mt-4">
+      <p class="text-muted">
+        FitTrack helps you track BMI and calories while focusing on
+        sustainable, healthy habits — not extremes.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Quick Health Answers -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Quick Health Answers</h2>
+      <p class="text-muted">Straightforward answers to common questions</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="edu-card">
+          <h6 class="fw-bold">How often should I work out?</h6>
+          <p class="text-muted">
+            3–5 sessions per week is enough for most people.
+            Recovery is part of progress.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="edu-card">
+          <h6 class="fw-bold">Is diet more important than exercise?</h6>
+          <p class="text-muted">
+            Both work together. Diet fuels the body,
+            exercise strengthens it.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="edu-card">
+          <h6 class="fw-bold">Is FitTrack good for beginners?</h6>
+          <p class="text-muted">
+            Yes. FitTrack is built for beginners
+            and grows with you.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="main-footer">
+  <div class="container">
+
+    <div class="row gy-4">
+
+      <!-- Brand / About -->
+      <div class="col-md-4">
+        <h4 class="footer-brand">FitTrack</h4>
+        <p class="footer-text">
+          FitTrack helps you track workouts, nutrition, calories, and habits —
+          all in one simple fitness platform designed for long-term health.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="col-md-4">
+        <h6 class="footer-title">Quick Links</h6>
+        <ul class="footer-nav">
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'membership' %}">Membership</a></li>
+          <li><a href="{% url 'login' %}">Create Account</a></li>
+          <li><a href="{% url 'login' %}">Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Call to Action -->
+      <div class="col-md-4">
+        <h6 class="footer-title">Start Your Journey</h6>
+        <p class="footer-text">
+          Build healthy habits, stay consistent, and achieve your fitness goals
+          with smart tracking and guidance.
+        </p>
+        <a href="{% url 'signup' %}" class="btn btn-primary btn-sm px-4 mt-2">
+          Create Free Account
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <!-- Bottom Row -->
+    <div class="row">
+      <div class="col text-center">
+        <p class="footer-bottom mb-0">
+          © 2025 FitTrack. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+let selectedGoal = "";
+
+function selectGoal(el, goal) {
+  selectedGoal = goal;
+
+  // Highlight selected card
+  document.querySelectorAll(".goal-card")
+    .forEach(card => card.classList.remove("active"));
+  el.classList.add("active");
+
+  const tipsBox = document.getElementById("tipsBox");
+  const btn = document.getElementById("journeyBtn");
+
+  tipsBox.style.display = "block";
+  btn.style.display = "inline-block";
+
+  if (goal === "lose") {
+    tipsBox.innerHTML = `
+      <h5>🔥 Weight Loss Tips</h5>
+      <ul>
+        <li>Maintain a calorie deficit</li>
+        <li>Cardio or HIIT 4–5x per week</li>
+        <li>High-protein, fiber-rich meals</li>
+        <li>Track steps and hydration</li>
+      </ul>
+    `;
+  }
+
+  if (goal === "maintain") {
+    tipsBox.innerHTML = `
+      <h5>⚖️ Health Maintenance Tips</h5>
+      <ul>
+        <li>Balance calories with activity</li>
+        <li>Strength + cardio workouts</li>
+        <li>7–8 hours quality sleep</li>
+        <li>Stay consistent</li>
+      </ul>
+    `;
+  }
+
+  if (goal === "gain") {
+    tipsBox.innerHTML = `
+      <h5>💪 Muscle Gain Tips</h5>
+      <ul>
+        <li>Eat in a calorie surplus</li>
+        <li>Progressive strength training</li>
+        <li>High protein & complex carbs</li>
+        <li>Proper rest & recovery</li>
+      </ul>
+    `;
+  }
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const goal = localStorage.getItem("userGoal") || "maintain";
+  const hour = new Date().getHours();
+  const isMorning = hour >= 5 && hour < 17;
+  const today = new Date().toDateString();
+
+  const tips = {
+    lose: {
+      morning: [
+        "Drinking water before meals can help reduce calorie intake.",
+        "Protein-rich breakfasts help control hunger all day."
+      ],
+      night: [
+        "Late-night eating slows fat loss.",
+        "Quality sleep improves fat-burning hormones."
+      ]
+    },
+    maintain: {
+      morning: [
+        "Balanced breakfasts stabilize daily energy.",
+        "Light morning movement improves consistency."
+      ],
+      night: [
+        "Stretching at night supports recovery.",
+        "Consistent sleep timing improves overall health."
+      ]
+    },
+    gain: {
+      morning: [
+        "Skipping breakfast makes muscle gain harder.",
+        "Carbs + protein in the morning support muscle growth."
+      ],
+      night: [
+        "Protein before bed supports muscle recovery.",
+        "Muscles grow during sleep, not workouts."
+      ]
+    }
+  };
+
+  let stored = localStorage.getItem("floatingHealthTip");
+  let tip;
+
+  if (stored) {
+    stored = JSON.parse(stored);
+    if (stored.date === today) tip = stored.tip;
+  }
+
+  if (!tip) {
+    const pool = isMorning ? tips[goal].morning : tips[goal].night;
+    tip = pool[Math.floor(Math.random() * pool.length)];
+
+    localStorage.setItem("floatingHealthTip", JSON.stringify({
+      date: today,
+      tip
+    }));
+  }
+
+  document.getElementById("floatingTipText").innerText = tip;
+  document.getElementById("floatingTipTime").innerText =
+    isMorning ? "🌅 Morning Tip" : "🌙 Night Tip";
+});
+
+/* Toggle open/close */
+function toggleTip() {
+  const tip = document.getElementById("floatingTip");
+  const btn = document.getElementById("tipToggleBtn");
+
+  if (tip.style.display === "none") {
+    tip.style.display = "block";
+    btn.style.display = "none";
+  } else {
+    tip.style.display = "none";
+    btn.style.display = "block";
+  }
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const videos = document.querySelectorAll(".video-slider video");
+  let current = 0;
+
+  if (videos.length === 0) return;
+
+  function showVideo(index) {
+    videos.forEach(video => {
+      video.classList.remove("active");
+      video.pause();
+    });
+
+    videos[index].classList.add("active");
+    videos[index].currentTime = 0;
+    videos[index].play();
+  }
+
+  window.changeVideo = function (direction) {
+    current = (current + direction + videos.length) % videos.length;
+    showVideo(current);
+  };
+
+  /* AUTO SLIDE */
+  setInterval(() => {
+    changeVideo(1);
+  }, 6000);
+
+});
+</script>
+
+
+
+</body>
+</html>

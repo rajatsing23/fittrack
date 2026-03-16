@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile Setup – FitTrack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+
+<style>
+:root{
+    --primary:#1e5eff;
+    --secondary:#1746c4;
+    --bg:#f3f7ff;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.setup-card{
+    background:#fff;
+    width:100%;
+    max-width:520px;
+    padding:30px;
+    border-radius:24px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+
+.setup-card h2{
+    text-align:center;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    outline:none;
+}
+
+/* RADIO BUTTONS */
+.radio-group{
+    display:flex;
+    gap:15px;
+}
+
+.radio-box{
+    flex:1;
+    border:2px solid #e5e7eb;
+    padding:12px;
+    border-radius:14px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.radio-box input{
+    display:none;
+}
+
+.radio-box.active{
+    border-color:var(--primary);
+    background:#eef3ff;
+}
+
+/* BUTTON */
+.btn-submit{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:var(--primary);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.btn-submit:hover{
+    background:var(--secondary);
+}
+
+.note{
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+    color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<div class="setup-card">
+
+    <h2>👋 Welcome to FitTrack</h2>
+    <p class="subtitle">Let’s setup your fitness profile</p>
+
+    <form method="post" action="/profile_setup/">
+    {% csrf_token %}
+
+    <!-- NAME -->
+    <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name">
+    </div>
+
+    <!-- GENDER -->
+    <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+            <label class="radio-box">
+                <input type="radio" name="gender" value="Male" checked> ♂ Male
+            </label>
+            <label class="radio-box">
+                <input type="radio" name="gender" value="Female"> ♀ Female
+            </label>
+        </div>
+    </div>
+
+    <!-- AGE -->
+    <div class="form-group">
+        <label>Age</label>
+        <input type="number" name="age" placeholder="Age in years" required>
+    </div>
+
+    <!-- FITNESS GOAL -->
+    <div class="form-group">
+        <label>Your Goal</label>
+        <select name="goal">
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Weight Gain">Weight Gain</option>
+            <option value="Maintain Fitness">Maintain Fitness</option>
+            <option value="Muscle Build">Muscle Build</option>
+        </select>
+    </div>
+    <div class="form-group">
+    <label>Height (cm)</label>
+    <input type="number" name="height" placeholder="e.g. 170">
+</div>
+
+    <!-- CURRENT WEIGHT -->
+    <div class="form-group">
+        <label>Current Weight (kg)</label>
+        <input type="number" name="weight" placeholder="e.g. 65">
+    </div>
+
+    <!-- ACTIVITY LEVEL -->
+    <div class="form-group">
+        <label>Activity Level</label>
+        <select name="activity">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+    </div>
+
+    <!-- GENERAL QUESTION -->
+    <div class="form-group">
+        <label>Any Health Issue?</label>
+        <select name="health_issue">
+            <option value="No">No</option>
+            <option value="Back Pain">Back Pain</option>
+            <option value="Knee Pain">Knee Pain</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn-submit">
+        Create Account & Continue
+    </button>
+
+</form>
+
+
+    <p class="note">You can change these details later in settings</p>
+
+</div>
+
+<script>
+document.querySelectorAll('.radio-box').forEach(box=>{
+    box.addEventListener('click',()=>{
+        document.querySelectorAll('.radio-box').forEach(b=>b.classList.remove('active'));
+        box.classList.add('active');
+    });
+});
+</script>
+
+</body>
+</html>
